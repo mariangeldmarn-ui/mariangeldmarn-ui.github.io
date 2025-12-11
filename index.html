@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas para Adultos Independientes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --gris-plomo: #2c2c2c;
+            --blanco: #ffffff;
+            --verde: #4CAF50;
+            --verde-claro: #66BB6A;
+            --gris-claro: #f4f4f4;
+            --gris-medio: #555;
+            --negro: #000000;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--gris-plomo);
+            color: var(--blanco);
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--gris-plomo);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gris-medio);
+            position: relative; /* Importante para el menú desplegable */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .hamburger-menu {
+            font-size: 24px;
+            color: var(--blanco);
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .header-right .register-button {
+            background-color: var(--verde);
+            color: var(--blanco);
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .header-right .register-button:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* --- ESTILOS NUEVOS PARA EL MENÚ DESPLEGABLE --- */
+        .mobile-nav {
+            display: none; /* Oculto por defecto */
+            position: absolute;
+            top: 100%; /* Justo debajo del header */
+            left: 0;
+            width: 100%;
+            background-color: var(--gris-plomo);
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border-top: 1px solid var(--gris-medio);
+        }
+
+        .mobile-nav a {
+            padding: 15px;
+            text-align: center;
+            color: var(--blanco);
+            text-decoration: none;
+            border-bottom: 1px solid var(--gris-medio);
+            transition: background 0.3s;
+        }
+
+        .mobile-nav a:hover {
+            background-color: var(--verde);
+        }
+
+        /* Clase para mostrar el menú con JS */
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-image: url('https://via.placeholder.com/1200x500/333/fff?text=Imagen+Principal+de+Receta');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            padding: 80px 5%;
+            text-align: left;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        /* --- Section Styling --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            margin: 60px 0 40px;
+            color: var(--blanco);
+        }
+
+        .section-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 5%;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--gris-plomo);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 280px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--blanco);
+        }
+
+        .card-content p {
+            font-size: 1em;
+            color: var(--gris-claro);
+            margin-bottom: 15px;
+        }
+
+        .view-menu-button, .view-recipe-button {
+            background-color: var(--verde);
+            color: var(--blanco);
+            padding: 8px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            display: inline-block; /* Asegura que el padding funcione bien */
+        }
+
+        .view-menu-button:hover, .view-recipe-button:hover {
+            background-color: var(--verde-claro);
+        }
+
+        .rating {
+            color: #FFD700;
+            font-size: 1.1em;
+            margin-top: 10px;
+            margin-bottom: 15px; /* Espacio extra añadido */
+        }
+
+        /* --- More Ways to Cook Section --- */
+        .ways-to-cook-card {
+            background-color: var(--gris-plomo);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 280px;
+            padding: 30px 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ways-to-cook-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .ways-to-cook-card .icon {
+            font-size: 3.5em;
+            color: var(--verde);
+            margin-bottom: 15px;
+        }
+
+        .ways-to-cook-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: var(--blanco);
+        }
+
+        /* --- Kitchen Tips Section --- */
+        .kitchen-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+            margin-bottom: 80px;
+        }
+
+        .tip-card {
+            background-color: var(--gris-plomo);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tip-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tip-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--blanco);
+            padding: 15px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tip-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .tip-card .overlay h3 {
+            margin: 0;
+            font-size: 1.3em;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--gris-plomo);
+            color: var(--blanco);
+            text-align: center;
+            padding: 40px 5%;
+            border-top: 1px solid var(--gris-medio);
+            font-size: 0.9em;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--verde);
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: var(--blanco);
+            font-size: 1.8em;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--verde);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .section-title { font-size: 1.8em; }
+            .section-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card, .ways-to-cook-card { width: 90%; }
+            .kitchen-tips-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            /* Ajuste header para móviles */
+            header {
+                flex-direction: row; /* Mantenemos fila para que el menú se vea bien */
+            }
+            .hero { padding: 60px 5%; }
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 0.9em; }
+            .section-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <i class="fas fa-bars hamburger-menu" id="menu-icon"></i>
+        </div>
+        
+        <nav class="mobile-nav" id="nav-menu">
+            <a href="#">Inicio</a>
+            <a href="#">Categorías</a>
+            <a href="#">Top Recetas</a>
+            <a href="#">Tips</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="#" class="register-button">Regístrate</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Recetas <br> para Adultos <br> Independientes</h1>
+                <p>Nuestro objetivo es inspirar a las personas a disfrutar del arte culinario, experimentando nuevos sabores y adaptándose a diferentes estilos de vida. Desde recetas libres de gluten, veganas entre otros.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">¿Qué quieres preparar hoy?</h2>
+            <div class="section-container">
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Bebidas" alt="Bebidas">
+                    <div class="card-content">
+                        <h3>BEBIDAS</h3>
+                        <a href="#" class="view-menu-button">Ver Menú</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Entradas" alt="Entradas">
+                    <div class="card-content">
+                        <h3>ENTRADAS</h3>
+                        <a href="#" class="view-menu-button">Ver Menú</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Fuertes" alt="Fuertes">
+                    <div class="card-content">
+                        <h3>FUERTES</h3>
+                        <a href="#" class="view-menu-button">Ver Menú</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Postres" alt="Postres">
+                    <div class="card-content">
+                        <h3>POSTRES</h3>
+                        <a href="#" class="view-menu-button">Ver Menú</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Top 5 de Recetas</h2>
+            <div class="section-container">
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Panqueques+de+Avena" alt="Panqueques de Avena">
+                    <div class="card-content">
+                        <h3>PANQUEQUES DE AVENA</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <a href="#" class="view-recipe-button">Ver Receta</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Galletas+con+Chocochispas" alt="Galletas con Chocochispas">
+                    <div class="card-content">
+                        <h3>GALLETAS CON CHOCOCHISPAS</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <a href="#" class="view-recipe-button">Ver Receta</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/280x180/555/fff?text=Chocolate+Caliente" alt="Chocolate Caliente">
+                    <div class="card-content">
+                        <h3>CHOCOLATE CALIENTE</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <a href="#" class="view-recipe-button">Ver Receta</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Más Formas de Cocinar</h2>
+            <div class="section-container">
+                <div class="ways-to-cook-card">
+                    <i class="fas fa-fry icon"></i>
+                    <h3>USANDO EL AIR FRYER</h3>
+                    <a href="#" class="view-menu-button">Ver</a>
+                </div>
+                <div class="ways-to-cook-card">
+                    <i class="fas fa-microwave icon"></i>
+                    <h3>USANDO EL MICROONDAS</h3>
+                    <a href="#" class="view-menu-button">Ver</a>
+                </div>
+                <div class="ways-to-cook-card">
+                    <i class="fas fa-user-chef icon"></i>
+                    <h3>VIRALES EN TIK TOK</h3>
+                    <a href="#" class="view-menu-button">Ver</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Tips de la Cocina</h2>
+            <div class="kitchen-tips-grid">
+                <div class="tip-card">
+                    <img src="https://via.placeholder.com/400x250/555/fff?text=Tip+1" alt="Tip de Cocina 1">
+                    <div class="overlay">
+                        <h3>Cómo cortar vegetales como un profesional</h3>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <img src="https://via.placeholder.com/400x250/555/fff?text=Tip+2" alt="Tip de Cocina 2">
+                    <div class="overlay">
+                        <h3>Secretos para un asado perfecto</h3>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <img src="https://via.placeholder.com/400x250/555/fff?text=Tip+3" alt="Tip de Cocina 3">
+                    <div class="overlay">
+                        <h3>Organiza tu despensa para cocinar más fácil</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Política de Cookies</a>
+            <a href="#">Términos y Condiciones</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>Copyright 2024</p>
+    </footer>
+
+    <script>
+        // 1. FUNCIONALIDAD DEL MENÚ HAMBURGUESA
+        const menuIcon = document.getElementById('menu-icon');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuIcon.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // 2. INTERACTIVIDAD DE LOS BOTONES
+        const recipeButtons = document.querySelectorAll('.view-menu-button, .view-recipe-button');
+
+        recipeButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                // Busca el título más cercano
+                const cardTitle = button.parentElement.querySelector('h3').innerText;
+                alert("¡Excelente elección! \n\nEstamos preparando la sección de: ${cardTitle}.\nPronto podrás ver los ingredientes y pasos.");
+            });
+        });
+
+        // 3. SALUDO EN CONSOLA
+        window.addEventListener('load', () => {
+            console.log("¡Página cargada correctamente! Lista para cocinar.");
+        });
+    </script>
+</body>
+</html>
